@@ -68,7 +68,19 @@ Part of the [MH370 Open Search Map](https://lilani-dk.github.io/mh370-open-searc
 5. **Log-on BTO offsets in the full log.** 22 of 25 log-on acknowledge bursts with an odd BTO are off by a whole multiple of
    **7,820 µs** (mostly 3× and 5×), including 15:57:56 (5×) and 18:25:34 (5×). This is the pattern DSTG described from
    earlier flights of this aircraft, now counted across the full log.
-6. **Small errors in official documents (harmless):** the Malaysian report's ACARS table prints the 16:51:43 longitude as
+6. **The BFO jumps at log-ons happened on the ground; the 18:25 log-on in flight did not shift the bias.**
+   - The burst-level log starts on 7 March, so only log-ons from that day can be measured. Five of them stayed on the same
+     satellite and have bursts on both sides. In all five the aircraft was on the ground (flat BTO), and the BFO level
+     changed by **0, +12, +47, −10 and −156 Hz** (`src/logon-steps.js`). The mechanism is unknown.
+   - There is no measurable in-flight log-on in the public log, so I tested MH370's own 18:25 log-on with the route fit of
+     the [open search map](https://github.com/lilani-dk/mh370-open-search-map) (`src/flight-paths.js --recheck`). With the
+     BFO bias left free for everything after 18:25, the flight data prefer **148.9–150.1 Hz** in all five autopilot modes.
+     Holding it 10 Hz away makes the fit clearly worse (χ² up by about 13), so the data pin it to about **±3 Hz**. Before
+     take-off it was 151 Hz. So across the 18:25 power-up in flight, the bias did not move by more than about 5 Hz.
+   - For the final log-on at 00:19 (also in flight, after a power cut), 18:25 is the closest example, and it argues
+     against a large jump. This assumes the aircraft flew one of the standard autopilot modes after the turn.
+   - Using my own BTO calibration instead of the published one moves the fitted end points by at most 4 km.
+7. **Small errors in official documents (harmless):** the Malaysian report's ACARS table prints the 16:51:43 longitude as
    "01.988" (meaning 101.988). The readable log rounds the 8 March ground-station times.
 
 **Limits:**
@@ -92,6 +104,7 @@ Part of the [MH370 Open Search Map](https://lilani-dk.github.io/mh370-open-searc
 | `src/orbit.js` | Published ephemeris against Space-Track TLEs (needs `src/3le.txt`) | `data/orbit-check.json` |
 | `src/fullcheck.js` | Official log against the full log (needs `src/full/full-log.xlsx`) | `data/fullcheck.json` |
 | `src/logons.js` | Every log-on in the full log, the 12:50 cold start, gate levels, log-on BTO offsets | local only |
+| `src/logon-steps.js` | BFO level before and after every same-satellite log-on, and whether the aircraft was moving | local only |
 | `src/model.js` | The BTO/BFO model (Ashton et al. 2015) from `inputs/jon-inputs.json` | |
 
 ## Files you fetch yourself

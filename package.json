@@ -9,8 +9,8 @@
     "calib": "node src/calib.js",
     "checks": "node src/checks.js",
     "orbit": "node src/orbit.js",
-    "full": "node src/fullcheck.js && node src/logons.js",
-    "all": "node src/parse.js && node src/calib.js && node src/checks.js && node src/orbit.js && node src/fullcheck.js && node src/logons.js"
+    "full": "node src/fullcheck.js && node src/logons.js && node src/logon-steps.js",
+    "all": "node src/parse.js && node src/calib.js && node src/checks.js && node src/orbit.js && node src/fullcheck.js && node src/logons.js && node src/logon-steps.js"
   },
   "dependencies": {
     "satellite.js": "5.0.0",
