@@ -1,0 +1,19 @@
+{
+  "name": "mh370-inmarsat-recheck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An independent re-check of the MH370 Inmarsat satellite log, from the raw published data",
+  "license": "MIT",
+  "scripts": {
+    "parse": "node src/parse.js",
+    "calib": "node src/calib.js",
+    "checks": "node src/checks.js",
+    "orbit": "node src/orbit.js",
+    "full": "node src/fullcheck.js && node src/logons.js",
+    "all": "node src/parse.js && node src/calib.js && node src/checks.js && node src/orbit.js && node src/fullcheck.js && node src/logons.js"
+  },
+  "dependencies": {
+    "satellite.js": "5.0.0",
+    "xlsx": "0.18.5"
+  }
+}

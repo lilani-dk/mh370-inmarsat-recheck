@@ -1,0 +1,406 @@
+{
+ "bto_resolution": {
+  "n": 517,
+  "multiples_of_20us": 517
+ },
+ "r1200_millisecond_parts": {
+  "404": 1,
+  "405": 1,
+  "406": 15,
+  "407": 16,
+  "408": 3,
+  "409": 1,
+  "416": 1,
+  "427": 1,
+  "430": 1,
+  "443": 1,
+  "461": 1,
+  "904": 3,
+  "905": 2,
+  "906": 23,
+  "907": 17,
+  "908": 1,
+  "909": 1,
+  "928": 1
+ },
+ "access_requests": [
+  {
+   "t": "16:00:23",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:01:19",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:09:37",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:11:03",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:27:59",
+   "assignment_after_s": 2.5
+  },
+  {
+   "t": "16:29:17",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:29:41",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:41:52",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:42:17",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:42:32",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:42:48",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:55:23",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:55:38",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:55:53",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "16:56:08",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "17:06:49",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "17:07:04",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "17:07:19",
+   "assignment_after_s": 0.5
+  },
+  {
+   "t": "17:07:34",
+   "assignment_after_s": 0.48
+  },
+  {
+   "t": "18:28:05",
+   "assignment_after_s": 0.5
+  }
+ ],
+ "logon_interrogations": [
+  {
+   "t": "2014-03-07T19:41:00",
+   "ack_after_s": 2
+  },
+  {
+   "t": "2014-03-07T20:41:02",
+   "ack_after_s": 2
+  },
+  {
+   "t": "2014-03-07T21:41:24",
+   "ack_after_s": 2
+  },
+  {
+   "t": "2014-03-07T22:41:19",
+   "ack_after_s": 2
+  },
+  {
+   "t": "2014-03-08T00:10:58",
+   "ack_after_s": 1.93
+  },
+  {
+   "t": "2014-03-08T01:15:56",
+   "ack_after_s": null
+  },
+  {
+   "t": "2014-03-08T01:16:06",
+   "ack_after_s": null
+  },
+  {
+   "t": "2014-03-08T01:16:15",
+   "ack_after_s": null
+  }
+ ],
+ "gap_1708_1825": {
+  "messages": 72,
+  "from_aircraft": 0,
+  "from_ground": 72
+ },
+ "gate_noise": {
+  "n": 42,
+  "bfo_lag1_autocorrelation": 0.72,
+  "bto_lag1_autocorrelation": -0.4,
+  "bto_trend_us_per_min_measured": 3.91,
+  "bto_trend_us_per_min_satellite_model": 3.92,
+  "fixed_point_bto_range_over_night_us": 580
+ },
+ "t_channel": {
+  "minutes": 12,
+  "r_minus_t_bto_us": 4985.3,
+  "sd_us": 27.9,
+  "r_minus_t_bfo_hz_median": -3.5,
+  "pairs": [
+   {
+    "minute": "16:00",
+    "r_minus_t_bto": 4971.4,
+    "r_minus_t_bfo": 13.2
+   },
+   {
+    "minute": "16:01",
+    "r_minus_t_bto": 5004,
+    "r_minus_t_bfo": -0.9
+   },
+   {
+    "minute": "16:09",
+    "r_minus_t_bto": 4940,
+    "r_minus_t_bfo": -4.7
+   },
+   {
+    "minute": "16:11",
+    "r_minus_t_bto": 5030,
+    "r_minus_t_bfo": -5
+   },
+   {
+    "minute": "16:28",
+    "r_minus_t_bto": 4940,
+    "r_minus_t_bfo": -2.8
+   },
+   {
+    "minute": "16:29",
+    "r_minus_t_bto": 4982.4,
+    "r_minus_t_bfo": -5
+   },
+   {
+    "minute": "16:41",
+    "r_minus_t_bto": 5020,
+    "r_minus_t_bfo": 0.4
+   },
+   {
+    "minute": "16:42",
+    "r_minus_t_bto": 4972.7,
+    "r_minus_t_bfo": -2.5
+   },
+   {
+    "minute": "16:55",
+    "r_minus_t_bto": 4987.8,
+    "r_minus_t_bfo": -3.5
+   },
+   {
+    "minute": "16:56",
+    "r_minus_t_bto": 4974.5,
+    "r_minus_t_bfo": -3.8
+   },
+   {
+    "minute": "17:06",
+    "r_minus_t_bto": 5000,
+    "r_minus_t_bfo": -5.3
+   },
+   {
+    "minute": "17:07",
+    "r_minus_t_bto": 5000,
+    "r_minus_t_bfo": -3.7
+   }
+  ],
+  "t_1828": {
+   "n": 6,
+   "bto": [
+    7540
+   ],
+   "bfo": [
+    148,
+    147
+   ],
+   "on_r_scale_us": 12525
+  },
+  "r_1828": [
+   {
+    "t": "18:28:05",
+    "bto": 12500,
+    "bfo": 144
+   },
+   {
+    "t": "18:28:14",
+    "bto": 12480,
+    "bfo": 143
+   }
+  ]
+ },
+ "after_logon": {
+  "16:00 (gate, parked)": [
+   {
+    "t": "16:00:13",
+    "channel": "R1200",
+    "su": "0x15 - Log-on/Log-off Acknowledge",
+    "bfo": 103,
+    "bto": 14820
+   },
+   {
+    "t": "16:00:17",
+    "channel": "R1200",
+    "su": "Eleven Octet User Data",
+    "bfo": 103,
+    "bto": 14740
+   },
+   {
+    "t": "16:00:17",
+    "channel": "R1200",
+    "su": "Eleven Octet User Data",
+    "bfo": 103,
+    "bto": 14780
+   },
+   {
+    "t": "16:00:18",
+    "channel": "R1200",
+    "su": "Eight Octet User Data",
+    "bfo": 103,
+    "bto": 14820
+   },
+   {
+    "t": "16:00:22",
+    "channel": "R1200",
+    "su": "0x62 - Acknowledge User Data (R-channel)",
+    "bfo": 104,
+    "bto": 14740
+   },
+   {
+    "t": "16:00:23",
+    "channel": "R1200",
+    "su": "0x22 - Access Request (R/T-Channel)",
+    "bfo": 103,
+    "bto": 14820
+   },
+   {
+    "t": "16:00:32",
+    "channel": "R1200",
+    "su": "0x62 - Acknowledge User Data (R-channel)",
+    "bfo": 85,
+    "bto": 14820
+   },
+   {
+    "t": "16:01:16",
+    "channel": "R1200",
+    "su": "Eleven Octet User Data",
+    "bfo": 86,
+    "bto": 14820
+   },
+   {
+    "t": "16:01:16",
+    "channel": "R1200",
+    "su": "Four Octet User Data",
+    "bfo": 86,
+    "bto": 14820
+   },
+   {
+    "t": "16:01:19",
+    "channel": "R1200",
+    "su": "0x22 - Access Request (R/T-Channel)",
+    "bfo": 87,
+    "bto": 14780
+   },
+   {
+    "t": "16:01:20",
+    "channel": "R1200",
+    "su": "0x62 - Acknowledge User Data (R-channel)",
+    "bfo": 87,
+    "bto": 14800
+   },
+   {
+    "t": "16:01:28",
+    "channel": "R1200",
+    "su": "0x62 - Acknowledge User Data (R-channel)",
+    "bfo": 86,
+    "bto": 14800
+   }
+  ],
+  "18:25": [
+   {
+    "t": "18:25:27",
+    "channel": "R600",
+    "su": "",
+    "bfo": 142,
+    "bto": 17120
+   },
+   {
+    "t": "18:25:34",
+    "channel": "R1200",
+    "su": "0x15 - Log-on/Log-off Acknowledge",
+    "bfo": 273,
+    "bto": 51700
+   },
+   {
+    "t": "18:27:03",
+    "channel": "R1200",
+    "su": "Eleven Octet User Data",
+    "bfo": 176,
+    "bto": 12560
+   },
+   {
+    "t": "18:27:04",
+    "channel": "R1200",
+    "su": "Four Octet User Data",
+    "bfo": 175,
+    "bto": 12520
+   },
+   {
+    "t": "18:27:08",
+    "channel": "R1200",
+    "su": "0x62 - Acknowledge User Data (R-channel)",
+    "bfo": 172,
+    "bto": 12520
+   },
+   {
+    "t": "18:28:05",
+    "channel": "R1200",
+    "su": "0x22 - Access Request (R/T-Channel)",
+    "bfo": 144,
+    "bto": 12500
+   },
+   {
+    "t": "18:28:14",
+    "channel": "R1200",
+    "su": "0x62 - Acknowledge User Data (R-channel)",
+    "bfo": 143,
+    "bto": 12480
+   }
+  ],
+  "00:19": [
+   {
+    "t": "00:19:29",
+    "channel": "R600",
+    "su": "",
+    "bfo": 182,
+    "bto": 23000
+   },
+   {
+    "t": "00:19:37",
+    "channel": "R1200",
+    "su": "0x15 - Log-on/Log-off Acknowledge",
+    "bfo": -2,
+    "bto": 49660
+   }
+  ]
+ },
+ "gate_step_hz": {
+  "first_10s": 103.2,
+  "after": 86.2,
+  "satellite_change_in_77s_hz": 0.39
+ }
+}

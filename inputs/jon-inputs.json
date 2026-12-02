@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "built": "2026-12-01",
+    "purpose": "Every published number used by src/flight-paths.js (flight path reconstruction through arcs 1-7). Nothing here is invented; each value carries its source and page. Write-up: sources/flight-paths.md.",
+    "abbreviations": {
+      "JON": "Ashton, C., Shuster Bruce, A., Colledge, G., Dickinson, M. (2015), The Search for MH370, Journal of Navigation 68(1):1-22, doi:10.1017/S037346331400068X (open access). Journal page numbers.",
+      "DSTG": "Davey, S., Gordon, N., Holland, I., Rutten, M., Williams, J. (2016), Bayesian Methods in the Search for MH370, SpringerBriefs in Electrical and Computer Engineering, doi:10.1007/978-981-10-0379-0 (open access, CC BY-NC 4.0). Printed page numbers (PDF page = printed + 12 in the main text).",
+      "WMM2010": "NOAA NGDC / BGS, The US/UK World Magnetic Model for 2010-2015 (Maus et al. 2010), coefficients WMM2010COF.zip, https://www.ngdc.noaa.gov/geomag/WMM/data/WMM2010/WMM2010COF.zip; test values Table 5 of the WMM2010 Technical Report",
+      "NCEP-R1": "NCEP/NCAR Reanalysis 1 (Kalnay et al. 1996), 6-hourly pressure-level air temperature and wind, 2.5 deg grid, NOAA PSL THREDDS/OPeNDAP https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis/pressure/ (free, no login)"
+    }
+  },
+  "constants": {
+    "c_km_s": { "value": 299792.458, "source": "SI definition" },
+    "bto_bias_us": { "value": -495679, "source": "JON Table 3, p.6 (mean bias from ground calibration at Kuala Lumpur); same value as src/seventh-arc.js" },
+    "perth_ges_ecef_km": { "value": [-2368.8, 4881.1, -3342.0], "source": "JON Table 2; same as src/seventh-arc.js" },
+    "f_uplink_mhz": { "value": 1646.6525, "source": "JON p.10: 'signal frequencies of 1646.6525 MHz (uplink) and 3615.1525 MHz (downlink)'" },
+    "f_downlink_mhz": { "value": 3615.1525, "source": "JON p.10" },
+    "bfo_bias_hz": { "value": 150, "source": "JON Table 5, p.12 ('Bias Component: 150 Hz, Calculated', tarmac calibration at 16:30); DSTG p.33 ('a bias of 150 Hz, which is the tarmac value for the accident flight')" },
+    "bfo_bias_prior_sd_hz": { "value": 25, "source": "DSTG p.30: bias modelled as an unknown constant, prior mean = tarmac value, standard deviation 25 Hz (used here only in the sensitivity run with a fitted bias)" },
+    "aes_comp_nominal_satellite": { "lon_deg": 64.5, "lat_deg": 0, "altitude_km": 36210.12, "source": "DSTG p.29: the aircraft compensation assumes a motionless satellite at its nominal location of 64.5 E; 'The satellite altitude used in the correction is 422 km higher than the nominal 35788.12 km value'; compensation uses the aircraft's horizontal position at zero altitude and zero vertical speed (also JON p.11)" }
+  },
+  "satellite_table4": {
+    "source": "JON Table 4, p.10: Inmarsat-3F1 position (ECEF, km) and velocity (ECEF, km/s). Times after midnight are written 24:10, 24:20 (= 00:10, 00:20 on 8 March).",
+    "columns": ["time_utc", "x", "y", "z", "vx", "vy", "vz"],
+    "rows": [
+      ["16:30:00", 18122.9, 38080.0, 828.5, 0.00216, -0.00107, 0.06390],
+      ["16:45:00", 18124.8, 38079.0, 884.2, 0.00212, -0.00114, 0.05980],
+      ["16:55:00", 18126.1, 38078.3, 919.2, 0.00209, -0.00118, 0.05693],
+      ["17:05:00", 18127.3, 38077.6, 952.5, 0.00206, -0.00120, 0.05395],
+      ["18:25:00", 18136.7, 38071.8, 1148.5, 0.00188, -0.00117, 0.02690],
+      ["19:40:00", 18145.1, 38067.0, 1206.3, 0.00189, -0.00092, -0.00148],
+      ["20:40:00", 18152.1, 38064.0, 1159.7, 0.00200, -0.00077, -0.02422],
+      ["21:40:00", 18159.5, 38061.3, 1033.8, 0.00212, -0.00076, -0.04531],
+      ["22:40:00", 18167.2, 38058.3, 837.2, 0.00211, -0.00096, -0.06331],
+      ["24:10:00", 18177.5, 38051.7, 440.0, 0.00160, -0.00151, -0.08188],
+      ["24:20:00", 18178.4, 38050.8, 390.5, 0.00150, -0.00158, -0.08321]
+    ]
+  },
+  "sat_afc_hz": {
+    "source": "JON Table 9, p.20, column 'deltaF_sat + deltaF_AFC (Hz)': the combined satellite translation-frequency and Perth GES AFC effect, 'directly determined' from the measured Burum pilot frequency (JON p.14). Published to 1 Hz. The 16:30 value 29 Hz also appears in JON Table 5 ('Satellite & GES AFC Offset: 29 Hz, Measured').",
+    "rows": [
+      ["16:30:00", 29], ["16:42:31", 27], ["16:55:53", 26], ["17:07:19", 24], ["18:25:27", 11], ["18:39:58", 8],
+      ["19:41:03", -1], ["20:41:05", -1], ["21:41:27", -18], ["22:41:22", -29], ["23:14:00", -33], ["24:11:00", -38], ["24:19:29", -38]
+    ]
+  },
+  "jon_table9_check": {
+    "source": "JON Table 9, p.20: the Inmarsat example path (position, true track, ground speed in km/h) with each BFO component. Used only to validate our BFO implementation (src/flight-paths.js prints the comparison).",
+    "columns": ["time_utc", "lat", "lon", "track_deg", "speed_kph", "dFup_aircraft", "dFup_satellite", "dFdown", "df_comp", "df_sat_afc", "df_bias", "bfo_pred", "bfo_meas"],
+    "rows": [
+      ["16:30:00", 2.7, 101.7, 0, 0, 0, -6, -85, 0, 29, 150, 88, 88],
+      ["17:07:19", 5.3, 102.8, 25, 867, -460, -3, -72, 490, 24, 150, 130, 132],
+      ["18:25:27", 6.9, 95.8, 300, 800, 575, -1, -37, -556, 11, 150, 141, 142],
+      ["18:39:58", 7.5, 94.4, 200, 800, 353, -1, -30, -389, 8, 150, 91, 88],
+      ["19:41:03", 0.0, 93.7, 186, 800, 32, -1, 0, -72, -1, 150, 108, 111],
+      ["20:41:05", -7.5, 92.9, 182, 829, -182, 5, 29, 143, -1, 150, 143, 141],
+      ["21:41:27", -15.0, 92.7, 180, 829, -365, 16, 55, 331, -18, 150, 170, 168],
+      ["22:41:22", -22.5, 92.9, 179, 829, -522, 29, 78, 497, -29, 150, 203, 204],
+      ["23:14:00", -26.6, 93.0, 179, 829, -595, 37, 88, 575, -33, 150, 222, 217],
+      ["24:11:00", -33.7, 93.0, 180, 829, -702, 50, 101, 691, -38, 150, 252, 252],
+      ["24:19:29", -34.7, 93.0, 180, 829, -717, 52, 102, 708, -38, 150, 256, 182]
+    ]
+  },
+  "measurements": {
+    "source": "BTO/BFO values: JON Table 6, p.16 (refined values; 18:25:27 and 00:19:29 BTO corrected by -4,600 us, note 1; 18:39:58 and 23:14:03 are telephone-call averages, notes 2-3). Same values in sources/flight-events.json. Noise: DSTG p.27 (BTO s.d. 29 us for R1200, 62 us for R600 messages, 43 us for anomalous R1200), DSTG p.31 (BFO s.d. 7 Hz assumed; 4.3 Hz empirical in-flight), JON pp.16-17 (+-7 Hz BFO accuracy). Exclusions: JON p.15 ('discount the measurements between 18:25:34 and 18:28:15 inclusive, and the one at 00:19:37'); the 00:19:29 BFO is not used (DSTG Table 10.1 p.88 marks it unusable; JON p.21 ascribes the 00:19 error to vertical movement).",
+    "rows": [
+      { "time_utc": "18:25:27", "msg": "Log-on Request, R600", "bto_us": 12520, "bto_sd_us": 62, "use_bto": true, "bfo_hz": 142, "use_bfo": true, "note": "corrected BTO (JON Table 6 note 1); JON p.15: the Log-on Request BFO is reliable" },
+      { "time_utc": "18:28:06", "msg": "log-on sequence burst, R1200", "bto_us": 12500, "bto_sd_us": 29, "use_bto": false, "bfo_hz": 144, "use_bfo": false, "note": "JON Table 1 p.3; JON p.15 advises discarding 18:25:34-18:28:15. DSTG Table 10.1 does use 18:28 BTO+BFO: used only in the 'DSTG message set' sensitivity run" },
+      { "time_utc": "18:28:15", "msg": "log-on sequence burst, R1200", "bto_us": 12480, "bto_sd_us": 29, "use_bto": false, "bfo_hz": 143, "use_bfo": false, "note": "as 18:28:06" },
+      { "time_utc": "18:39:58", "msg": "Telephony Acknowledge, C-channel (unanswered call 1)", "bto_us": null, "bto_sd_us": null, "use_bto": false, "bfo_hz": 88, "use_bfo": true, "note": "mean of 51 values 86-90 Hz (JON Table 6 note 2); assumes level flight (ATSB, Flight Path Analysis Update, 8 Oct 2014, p.4)" },
+      { "time_utc": "19:41:03", "msg": "Log-on/Log-off Acknowledge, R1200 (handshake 2)", "bto_us": 11500, "bto_sd_us": 29, "use_bto": true, "bfo_hz": 111, "use_bfo": true },
+      { "time_utc": "20:41:05", "msg": "Log-on/Log-off Acknowledge, R1200 (handshake 3)", "bto_us": 11740, "bto_sd_us": 29, "use_bto": true, "bfo_hz": 141, "use_bfo": true },
+      { "time_utc": "21:41:27", "msg": "Log-on/Log-off Acknowledge, R1200 (handshake 4)", "bto_us": 12780, "bto_sd_us": 29, "use_bto": true, "bfo_hz": 168, "use_bfo": true },
+      { "time_utc": "22:41:22", "msg": "Log-on/Log-off Acknowledge, R1200 (handshake 5)", "bto_us": 14540, "bto_sd_us": 29, "use_bto": true, "bfo_hz": 204, "use_bfo": true },
+      { "time_utc": "23:14:03", "msg": "Telephony Acknowledge, C-channel (unanswered call 2)", "bto_us": null, "bto_sd_us": null, "use_bto": false, "bfo_hz": 217, "use_bfo": true, "note": "mean of 29 values 216-222 Hz (JON Table 6 note 3). DSTG Table 10.1 lists this call at 23:15:02" },
+      { "time_utc": "24:11:00", "msg": "Log-on/Log-off Acknowledge, R1200 (handshake 6)", "bto_us": 18040, "bto_sd_us": 29, "use_bto": true, "bfo_hz": 252, "use_bfo": true },
+      { "time_utc": "24:19:29", "msg": "Log-on Request, R600 (handshake 7)", "bto_us": 18400, "bto_sd_us": 62, "use_bto": true, "bfo_hz": 182, "use_bfo": false, "note": "corrected BTO (JON Table 6 note 1). BFO excluded: probably descending (JON p.21; DSTG Table 10.1)" }
+    ]
+  },
+  "start": {
+    "last_radar": { "time_utc": "18:22:12", "lat": 6.5777, "lon": 96.3408, "source": "sources/flight-events.json event E32: derived 10 NM past MEKAR along N571 (SIR p.6). No numeric coordinate published; DSTG p.21 did not use the 18:22 point numerically" },
+    "route_after_radar": { "waypoints": [["NILAM", 6.75639, 95.97667], ["IGOGU", 7.51694, 94.41667]], "source": "AIP Malaysia ENR 3.3-7, route N571 (sources/flight-events.json waypoints). JON p.19: best BFO match at 18:25 for 'track of 300 deg ... travelling along airway N571 towards the IGOGU waypoint ... at a ground speed of 480 knots'" },
+    "turn_window": { "from_utc": "18:28:15", "to_utc": "18:39:53", "source": "DSTG p.32: the 18:28:15 R1200 BFO and the 18:39:53 C-channel BFO restrict the turn to 'a little over 11 minutes'; DSTG p.89 ('a window between 18:28 and 18:39'); ATSB Flight Path Analysis Update (8 Oct 2014) pp.4-5" },
+    "mach_prior": { "from": 0.73, "to": 0.84, "source": "DSTG p.22: initial Mach uniform between 0.73 and 0.84 on expert advice for the required endurance" },
+    "modes": { "source": "DSTG pp.40-43 (Sect. 6.3): constant magnetic heading, constant true heading, constant magnetic track, constant true track, lateral navigation (great circle)" }
+  }
+}

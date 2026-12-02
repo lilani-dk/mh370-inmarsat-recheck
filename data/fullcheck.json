@@ -1,0 +1,48 @@
+{
+ "full_log_sha256": "61e662fe79687748222473ea3e9ba2ebb4691ea225e9285614c1e47632dce38b",
+ "sha_matches_published_copy": true,
+ "full_log_su_rows": 7196,
+ "full_log_first": "2014-03-07T00:51:09.729Z",
+ "full_log_last": "2014-03-08T01:16:15.407Z",
+ "official_rows": 1115,
+ "matched_same_ms_same_channel": 1111,
+ "bfo_compared": 597,
+ "bfo_equal": 597,
+ "bto_compared": 517,
+ "bto_equal": 517,
+ "differences": [],
+ "unmatched": [
+  {
+   "t": "2014-03-08T00:10:58.000Z",
+   "channel": "IOR-P10500-0-386B",
+   "su": "0x14 - Log Control - Log-on Interrogation",
+   "full_log_nearby": [
+    "2014-03-08T00:10:57.907Z"
+   ]
+  },
+  {
+   "t": "2014-03-08T01:15:56.000Z",
+   "channel": "IOR-P10500-0-386B",
+   "su": "0x14 - Log Control - Log-on Interrogation",
+   "full_log_nearby": [
+    "2014-03-08T01:15:56.407Z"
+   ]
+  },
+  {
+   "t": "2014-03-08T01:16:06.000Z",
+   "channel": "IOR-P10500-0-386B",
+   "su": "0x14 - Log Control - Log-on Interrogation",
+   "full_log_nearby": [
+    "2014-03-08T01:16:05.907Z"
+   ]
+  },
+  {
+   "t": "2014-03-08T01:16:15.000Z",
+   "channel": "IOR-P10500-0-386B",
+   "su": "0x14 - Log Control - Log-on Interrogation",
+   "full_log_nearby": [
+    "2014-03-08T01:16:15.407Z"
+   ]
+  }
+ ]
+}

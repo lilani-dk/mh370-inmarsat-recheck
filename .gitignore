@@ -1,0 +1,12 @@
+node_modules/
+# third-party files, fetched by the reader (see README)
+src/*.pdf
+src/mot.html
+src/3le.txt
+src/full/
+# derived from the full (leaked) log: kept local
+data/full-su.json
+data/logons.json
+data/warmup-1250.json
+# working notes
+NOTES.md
