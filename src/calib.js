@@ -15,8 +15,14 @@ const mean = a => a.reduce((x, y) => x + y, 0) / a.length, sd = a => { const m =
 // positions. Ground: KLIA aerodrome reference point (AIP Malaysia: 02 44 33 N 101 42 38 E), the aircraft at stand C1 then
 // taxiing (within ~3 km). Flight: the six ACARS samples (SIR Table 1.9A; 16:51:43 longitude printed "01.988" = 101.988).
 const KLIA = { lat: 2 + 44 / 60 + 33 / 3600, lon: 101 + 42 / 60 + 38 / 3600, h: 0.02 };
-const AC = [['16:41:43', 2.667, 101.715, 103], ['16:46:43', 3.074, 101.760, 10582], ['16:51:43', 3.553, 101.988, 21193], ['16:56:43', 4.109, 102.251, 28938],
-  ['17:01:43', 4.708, 102.434, 34998], ['17:06:43', 5.299, 102.713, 35004]].map(([t, lat, lon, ft]) => { const [h, m, s] = t.split(':').map(Number); return { s: h * 3600 + m * 60 + s, lat, lon, h: ft * 0.3048 / 1000 }; });
+// Three printed values are corrected (2026-12-03), each a single-digit misprint:
+//  - 16:41:43 latitude 2.667 -> 2.767: 2.667 is 9 km south of runway 32R, which the aircraft had just left (103 ft);
+//    2.767 is the runway's north end.
+//  - 17:01:43 longitude 102.434 -> 102.534 and 17:06:43 102.713 -> 102.813: the printed points lie 10.2 and 10.4 km off the
+//    straight track through 16:46:43 and 16:56:43 (headings 26-28 deg throughout), the corrected ones 0.2 and 0.4 km.
+// The raw ACARS downlinks in the full log read the corrected values.
+const AC = [['16:41:43', 2.767, 101.715, 103], ['16:46:43', 3.074, 101.760, 10582], ['16:51:43', 3.553, 101.988, 21193], ['16:56:43', 4.109, 102.251, 28938],
+  ['17:01:43', 4.708, 102.534, 34998], ['17:06:43', 5.299, 102.813, 35004]].map(([t, lat, lon, ft]) => { const [h, m, s] = t.split(':').map(Number); return { s: h * 3600 + m * 60 + s, lat, lon, h: ft * 0.3048 / 1000 }; });
 function acPos(s) {   // linear between ACARS samples; velocity from the segment
   let i = 0; while (i < AC.length - 2 && AC[i + 1].s <= s) i++;
   const a = AC[i], b = AC[i + 1], f = (s - a.s) / (b.s - a.s), lat = a.lat + f * (b.lat - a.lat), lon = a.lon + f * (b.lon - a.lon), h = a.h + f * (b.h - a.h);

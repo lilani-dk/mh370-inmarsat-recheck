@@ -15,7 +15,8 @@ Part of the [MH370 Open Search Map](https://lilani-dk.github.io/mh370-open-searc
 **The arcs: same result.**
 - My BTO bias from 54 bursts at the gate is **−495,675 ± 30 µs**. The published value (Ashton et al. 2015) is −495,679 µs.
 - The 4 µs difference moves every arc by about 0.6 km.
-- With my bias, the 23 bursts during the climb-out match the ACARS positions to **+2 ± 38 µs** (about ±6 km).
+- With my bias, the 23 bursts during the climb-out match the ACARS positions to **−14 ± 22 µs** (about ±3 km), after
+  correcting three misprinted ACARS positions (item 7); with the printed positions it was +2 ± 38 µs.
 - My BFO bias in cruise is **151 Hz**; the published value is 150 Hz.
 
 **No sign of falsification.** Every test I could build passes:
@@ -80,8 +81,56 @@ Part of the [MH370 Open Search Map](https://lilani-dk.github.io/mh370-open-searc
    - For the final log-on at 00:19 (also in flight, after a power cut), 18:25 is the closest example, and it argues
      against a large jump. This assumes the aircraft flew one of the standard autopilot modes after the turn.
    - Using my own BTO calibration instead of the published one moves the fitted end points by at most 4 km.
-7. **Small errors in official documents (harmless):** the Malaysian report's ACARS table prints the 16:51:43 longitude as
-   "01.988" (meaning 101.988). The readable log rounds the 8 March ground-station times.
+7. **Misprints in the official ACARS table.** The Malaysian report's Table 1.9A prints the 16:51:43 longitude as "01.988"
+   (meaning 101.988), and three more values are off by one digit:
+   - 16:41:43 latitude **2.667** should be **2.767**: 2.667 is 9 km south of runway 32R, which the aircraft had just left
+     (103 ft); 2.767 is the runway's north end.
+   - 17:01:43 longitude **102.434** should be **102.534**, and 17:06:43 **102.713** should be **102.813**. The aircraft flew
+     a steady 026-028° heading from 16:46 on. The printed points lie 10.2 and 10.4 km off the straight track through
+     16:46:43 and 16:56:43; the corrected ones lie 0.2 and 0.4 km off. The raw ACARS downlinks in the full log read the
+     corrected values.
+   With the corrected positions the BTO residuals at 17:06-17:07 drop from +30 to +90 µs to −21 to +38 µs. The readable
+   log also rounds the 8 March ground-station times.
+
+**Added 3 December 2026: three more tests** (scripts `src/final-logon.js`, `src/acars.js`, `src/signal.js`,
+`src/bfo-terminal.js`; they need the full log, and their outputs stay local):
+8. **The second burst of the final log-on (00:19:37) as a second distance.** Its BTO is off by a whole multiple of
+   7,820 µs like 21 other log-on acknowledges (residual after the multiple −8 ± 39 µs); only one multiple is physically
+   possible. The log-on request offset is +4,578 ± 96 µs over 54 requests.
+   - Both bursts together put the 7th arc at **18,386 ± 36 µs** (about ±7 km instead of ±18 km from the request alone),
+     2.7 km nearer the satellite than the 18,400 µs commonly used.
+   - The two distances 8 s apart can't measure the descent: their difference (−42 ± 103 µs) is far larger than any dive
+     could make it (~3 µs).
+   - In 32 other log-ons the two bursts' BFOs agree within 6 Hz. Only the two in-flight power-ups break that: 18:25
+     (+131 Hz) and 00:19 (−184 Hz). Every other log-on artefact in the log is positive; 00:19:37 is negative.
+9. **The previous flight as a calibration set.** The full log contains the aircraft's ACARS position reports every
+   5 minutes, with altitude, speed, wind and true heading: the whole previous flight (MH371 Beijing to Kuala Lumpur,
+   7 March 01:34-07:24) and MH370's first 25 minutes. That gives thousands of bursts with a known position and heading.
+10. **Signal strength can't tell north from south.** On a given arc the satellite stands at the same elevation for a
+    northern and a southern route, so only the aircraft antenna's left/right pattern could separate them. No flight in
+    the log covers the needed directions in cruise, and the flight phase alone moves the signal by ~2 dB. MH370's hourly
+    handshakes (C/No 40.9-44.6 dB-Hz) fit every calibrated geometry. The weak 18:25 log-on request (30.3 dB-Hz) is not
+    special: MH371 had one too (31.2 dB-Hz at 04:03:36), with normal received power.
+11. **Which antenna the terminal used.** The full log records the antenna of every log-on session (5-8 March, 95 sessions).
+    - Every restart on the ground after a long gap began on the **low-gain** antenna (data-only class). The high-gain
+      antenna came later, e.g. at 15:57:50 on 7 March, about when the crew would have aligned the navigation system.
+    - Both of MH370's restarts in flight, **18:25:27 and 00:19:29, came up on the high-gain antenna** (data + voice class)
+      at the first burst. The high-gain antenna is steered with the aircraft's navigation data, so the terminal very
+      likely had valid navigation data at both restarts. The same data drive its frequency correction, which supports
+      reading the 00:19 BFOs as real aircraft motion rather than a correction fault.
+    - Caveat: the low-gain-at-ground-start rule is inferred from 4 cases.
+12. **This terminal's BFO error, measured on MH371.** Over 670 bursts in level cruise the burst-to-burst BFO error is
+    **2.4 Hz** (never above 7.6 Hz); bursts more than 10 s apart are nearly independent. DSTG used 7 Hz (4.3 Hz measured
+    on earlier flights). The satellite term for the morning is not published, so slow drift (bias + satellite) can't be
+    measured this way.
+    - **Vertical speed is not compensated** by the terminal: during MH370's climb (1,549 ft/min, straight) the published
+      model gives a bias of 155.0 Hz against 154.6 Hz level and 156 Hz on the ground; if the terminal had removed the
+      vertical Doppler it would read 186 Hz. The steep-descent reading of 00:19 relies on this.
+    - Refitting the route modes of the [open search map](https://github.com/lilani-dk/mh370-open-search-map) with 2.5 Hz
+      instead of 7 Hz keeps the same best modes and moves the 7th-arc crossing about 0.5° north (37.2-37.6°S). But every
+      best path then misses two values by about 7 Hz (3 sigma): the 19:41 handshake and the 23:14 call. Either the
+      satellite correction carries errors of that size at those times, the call channel has its own offset, or the
+      route before 19:41 was more complex than one turn and a steady course.
 
 **Limits:**
 - I re-checked the published inputs; I can't check Inmarsat's internal processing at the ground station.
@@ -105,6 +154,10 @@ Part of the [MH370 Open Search Map](https://lilani-dk.github.io/mh370-open-searc
 | `src/fullcheck.js` | Official log against the full log (needs `src/full/full-log.xlsx`) | `data/fullcheck.json` |
 | `src/logons.js` | Every log-on in the full log, the 12:50 cold start, gate levels, log-on BTO offsets | local only |
 | `src/logon-steps.js` | BFO level before and after every same-satellite log-on, and whether the aircraft was moving | local only |
+| `src/final-logon.js` | The two bursts of the 00:19 log-on against every other log-on: offsets, 7th arc, BFO | local only |
+| `src/acars.js` | ACARS downlinks of the full log: position reports with heading and wind (MH371, MH370) | local only |
+| `src/signal.js` | Signal strength against satellite geometry; antenna per log-on session | local only |
+| `src/bfo-terminal.js` | This terminal's BFO error on MH371; vertical-speed test on MH370's climb | local only |
 | `src/model.js` | The BTO/BFO model (Ashton et al. 2015) from `inputs/jon-inputs.json` | |
 
 ## Files you fetch yourself

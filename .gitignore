@@ -11,3 +11,7 @@ data/warmup-1250.json
 # working notes
 NOTES.md
 data/logon-steps.json
+data/final-logon.json
+data/acars.json
+data/signal.json
+data/bfo-terminal.json
