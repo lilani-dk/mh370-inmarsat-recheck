@@ -183,4 +183,4 @@ Part of the [MH370 Open Search Map](https://lilani-dk.github.io/mh370-open-searc
   BFO notes.
 - AIP Malaysia: KLIA aerodrome reference point.
 
-Code MIT, results CC BY 4.0: see [LICENSE](LICENSE) and [LICENSE-DATA.md](LICENSE-DATA.md). Contact: frederik@lilani.dk.
+Code MIT, results CC BY 4.0: see [LICENSE](LICENSE) and [LICENSE-DATA.md](LICENSE-DATA.md). Contact: the [MH370 Open Search Map Discord server](https://discord.gg/q5pMdAAwxy).
